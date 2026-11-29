@@ -48,6 +48,6 @@ python solar_system.py
 
 Planet masses, average distances from the Sun, and selected sample moons in `solar_system.py` are based on the Solar System tables in [Wikipedia's Solar System article](https://en.wikipedia.org/wiki/Solar_System). The moon lists are intentionally representative rather than exhaustive.
 
-## Blackboard packaging
+## Blackboard submission packaging
 
-The program itself runs from `solar_system.py` without the separate JSON data file. For assessment, include the source, automated tests, and this test plan if the assignment requests them. Whether Blackboard accepts a ZIP archive or requires individual files is controlled by the course's assignment settings; check the assignment upload instructions before submitting rather than assuming one format.
+The program itself runs from `solar_system.py` without the separate JSON data file. Submit `SolarSystemAssignment.zip` through Blackboard. The archive includes `solar_system.py`, `test_solar_system.py`, `test_plan.md`, `README.md`, and `LICENSE`; it excludes Git metadata and editor/cache folders.
