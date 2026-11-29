@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 
 from solar_system import (
+    CLIApp,
     DataValidationError,
     InvalidQueryError,
     Planet,
@@ -18,11 +19,10 @@ class TestSolarSystem(unittest.TestCase):
     """Cover valid data, common questions, and invalid input handling."""
 
     def setUp(self) -> None:
-        data_file = Path(__file__).resolve().parent / "data" / "planets.json"
-        self.solar_system = SolarSystem.from_json_file(data_file)
+        self.solar_system = SolarSystem.default()
         self.engine = QueryEngine(self.solar_system)
 
-    def test_load_planets_and_types(self) -> None:
+    def test_builtin_planets_and_types(self) -> None:
         earth = self.solar_system.get_planet("Earth")
         self.assertIsInstance(earth, Planet)
         self.assertIsNotNone(earth)
@@ -32,6 +32,11 @@ class TestSolarSystem(unittest.TestCase):
         self.assertIsInstance(earth.distance_million_km, float)
         self.assertIsInstance(earth.moons, list)
         self.assertEqual(len(self.solar_system.list_planets()), 8)
+
+    def test_cli_app_uses_builtin_data_by_default(self) -> None:
+        app = CLIApp()
+        self.assertEqual(len(app.solar_system.list_planets()), 8)
+        self.assertIsNotNone(app.solar_system.get_dwarf_planet("Pluto"))
 
     def test_tell_me_everything_about_saturn(self) -> None:
         response = self.engine.answer("Tell me everything about Saturn?")
@@ -43,6 +48,18 @@ class TestSolarSystem(unittest.TestCase):
         response = self.engine.answer("How massive is Neptune?")
         self.assertIn("Neptune", response)
         self.assertIn("102.4092", response)
+
+    def test_what_is_the_mass_of_saturn(self) -> None:
+        response = self.engine.answer("What is the mass of Saturn?")
+        self.assertIn("Saturn", response)
+        self.assertIn("568.317", response)
+
+    def test_pluto_details_include_dwarf_planet_note(self) -> None:
+        for query in ("Tell me about Pluto", "Tell me everything about Pluto?"):
+            with self.subTest(query=query):
+                response = self.engine.answer(query)
+                self.assertIn("Pluto:", response)
+                self.assertIn("dwarf planet", response.casefold())
 
     def test_is_pluto_in_list_of_planets(self) -> None:
         response = self.engine.answer("Is Pluto in the list of planets?")
