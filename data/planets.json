@@ -1,0 +1,15 @@
+{
+  "planets": [
+    {"name": "Mercury", "mass_1e24_kg": 0.330103, "distance_million_km": 57.91, "moons": []},
+    {"name": "Venus", "mass_1e24_kg": 4.86731, "distance_million_km": 108.21, "moons": []},
+    {"name": "Earth", "mass_1e24_kg": 5.97217, "distance_million_km": 149.6, "moons": ["Moon"]},
+    {"name": "Mars", "mass_1e24_kg": 0.641691, "distance_million_km": 227.94, "moons": ["Phobos", "Deimos"]},
+    {"name": "Jupiter", "mass_1e24_kg": 1898.125, "distance_million_km": 778.57, "moons": ["Io", "Europa", "Ganymede", "Callisto"]},
+    {"name": "Saturn", "mass_1e24_kg": 568.317, "distance_million_km": 1433.53, "moons": ["Titan", "Enceladus", "Rhea", "Mimas"]},
+    {"name": "Uranus", "mass_1e24_kg": 86.8099, "distance_million_km": 2872.46, "moons": ["Miranda", "Ariel", "Umbriel", "Titania", "Oberon"]},
+    {"name": "Neptune", "mass_1e24_kg": 102.4092, "distance_million_km": 4495.06, "moons": ["Triton", "Proteus", "Nereid"]}
+  ],
+  "dwarf_planets": [
+    {"name": "Pluto", "mass_1e24_kg": 0.01303, "distance_million_km": 5906.44, "moons": ["Charon", "Nix", "Hydra"]}
+  ]
+}
