@@ -383,7 +383,9 @@ class CLIApp:
                 print("\nInput error: Planet name cannot be blank.")
                 return True
             planet = self.solar_system.get_planet(name)
-            if planet is None:
+            if name.casefold() == "sun":
+                print("\nThe Sun is not a planet; it is a star.")
+            elif planet is None:
                 print(f"\n'{name}' is not in the main planet list.")
             else:
                 print("\n" + planet.describe())

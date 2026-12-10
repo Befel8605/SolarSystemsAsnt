@@ -27,8 +27,9 @@ Excluded: a web interface, relational database, exhaustive moon catalogues, and 
 | TC-11 | Optional JSON loader | Load a missing file | `DataValidationError` is raised cleanly | Automated |
 | TC-12 | Data validation | Load negative or non-finite mass | `DataValidationError` is raised | Automated |
 | TC-13 | Menu validation | Enter `9` or `abc` at the menu | Invalid-option message is displayed; menu remains active | Manual |
-| TC-14 | Menu exit | Choose `4` | Goodbye message is displayed and the menu loop exits | Manual |
-| TC-15 | Standalone startup | Run `python path\to\solar_system.py` with another working directory | Menu starts without requiring a data file beside the script or in the working directory | Manual |
+| TC-14 | Sun lookup | Enter `Sun` at option 3 | The result states that the Sun is not a planet and is a star | Automated |
+| TC-15 | Menu exit | Choose `4` | Goodbye message is displayed and the menu loop exits | Manual |
+| TC-16 | Standalone startup | Run `python path\to\solar_system.py` with another working directory | Menu starts without requiring a data file beside the script or in the working directory | Manual |
 
 ## Execution
 

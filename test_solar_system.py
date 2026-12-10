@@ -1,9 +1,12 @@
 """Automated tests for Solar System data loading and queries."""
 
+import io
 import json
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
+from unittest.mock import patch
 
 from solar_system import (
     CLIApp,
@@ -74,6 +77,14 @@ class TestSolarSystem(unittest.TestCase):
 
     def test_planet_lookup_ignores_case_and_spaces(self) -> None:
         self.assertIsNotNone(self.solar_system.get_planet("  eArTh "))
+
+    def test_menu_sun_is_identified_as_a_star(self) -> None:
+        app = CLIApp()
+        output = io.StringIO()
+        with patch("builtins.input", return_value="  sUn  "), redirect_stdout(output):
+            app.handle_menu_choice("3")
+        self.assertIn("The Sun is not a planet", output.getvalue())
+        self.assertIn("it is a star", output.getvalue())
 
     def test_empty_numeric_and_unknown_queries_raise_error(self) -> None:
         for query in ("", "   ", "12345", "What about Zorgon?"):
