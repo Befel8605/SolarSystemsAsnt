@@ -9,11 +9,11 @@ from pathlib import Path
 from typing import Dict, List, Optional, Type, TypeVar
 
 
-# Planet masses, average distances from the Sun, and selected moon lists are
-# based on Wikipedia's Solar System article:
+# Planet masses, average distances from the Sun and selected moon lists are
+# based on Wikipedia contributors (n.d.), 'Solar System':
 # https://en.wikipedia.org/wiki/Solar_System
-# References used for keyword matching and command-line testing patterns:
-# https://stackoverflow.com/questions/1846833/matching-stored-keywords-phrases-in-text
+# Stack Overflow contributors (n.d.) informed the query matching and testing
+# patterns: https://stackoverflow.com/questions/1846833/matching-stored-keywords-phrases-in-text
 # https://stackoverflow.com/questions/60204007/unit-testing-assertions-in-command-line-applications-with-click
 
 _BUILTIN_BODY_DATA = {

@@ -2,11 +2,11 @@
 
 ## Objective
 
-Verify that the program creates the eight planets and Pluto from its built-in data, answers the requested question styles, and validates invalid queries. Confirm Pluto is not treated as one of the eight planets.
+Verify that the program creates the eight planets and Pluto from its embedded data, answers the specified question styles and validates invalid queries. Confirm that Pluto is not treated as one of the eight planets.
 
 ## Scope
 
-Included: `CelestialBody`, `Planet`, `DwarfPlanet`, `SolarSystem`, `QueryEngine`, `CLIApp`, and `test_solar_system.py`. The application uses records hard-coded in `solar_system.py`; its optional JSON loader is tested separately.
+Included: `CelestialBody`, `Planet`, `DwarfPlanet`, `SolarSystem`, `QueryEngine`, `CLIApp`, and `test_solar_system.py`. The application uses records coded directly in `solar_system.py`; its optional JSON loader is tested separately.
 
 Excluded: a web interface, relational database, exhaustive moon catalogues, and astronomical precision beyond the approximate values supplied in the dataset.
 
@@ -44,9 +44,19 @@ Start the interactive application with:
 python solar_system.py
 ```
 
-## Data Source
+## Data sources
 
-Planet masses, average distances from the Sun, and selected sample moons in `solar_system.py` are based on the Solar System tables in [Wikipedia's Solar System article](https://en.wikipedia.org/wiki/Solar_System). The moon lists are intentionally representative rather than exhaustive.
+Planet masses, average distances from the Sun and selected sample moons in
+`solar_system.py` are based on the Solar System data reported by Wikipedia
+contributors (n.d.). The moon lists are representative rather than exhaustive.
+
+## References
+
+Stack Overflow contributors (n.d.) 'Matching stored keywords/phrases in text', available at: https://stackoverflow.com/questions/1846833/matching-stored-keywords-phrases-in-text (accessed: 10 December 2026).
+
+Stack Overflow contributors (n.d.) 'Unit testing assertions in command-line applications with Click', available at: https://stackoverflow.com/questions/60204007/unit-testing-assertions-in-command-line-applications-with-click (accessed: 10 December 2026).
+
+Wikipedia contributors (n.d.) 'Solar System', available at: https://en.wikipedia.org/wiki/Solar_System (accessed: 10 December 2026).
 
 ## Blackboard submission packaging
 
