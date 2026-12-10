@@ -1,24 +1,27 @@
 # Solar System Explorer
 
 A Python program with a text menu for exploring the eight planets and Pluto.
+Planet and moon records are stored in `data/planets.json`, separately from the
+application classes and query logic in `solar_system.py`.
 
 ## Run
 
-The default planet and dwarf planet records are built into `solar_system.py`, so
-the program has no runtime data file dependency:
+Run the application from the project directory:
 
 ```text
 python solar_system.py
 ```
 
-Run the automated tests with:
+The automated tests are stored in `tests/`. Run them from the project directory:
 
 ```text
 python -m unittest discover -v
 ```
 
-`SolarSystem.from_json_file()` remains available for loading and validating a
-custom JSON dataset, although it is not required for the default application.
+The default data path is resolved relative to `solar_system.py`, so the
+application can be started from a different working directory as long as the
+`data/` folder is kept beside the script. `SolarSystem.from_json_file()` can
+also load and validate another JSON dataset.
 
 ## Data attribution
 

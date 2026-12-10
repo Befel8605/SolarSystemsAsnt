@@ -15,6 +15,7 @@ from solar_system import (
     Planet,
     QueryEngine,
     SolarSystem,
+    main,
 )
 
 
@@ -25,7 +26,7 @@ class TestSolarSystem(unittest.TestCase):
         self.solar_system = SolarSystem.default()
         self.engine = QueryEngine(self.solar_system)
 
-    def test_builtin_planets_and_types(self) -> None:
+    def test_planet_data_and_types(self) -> None:
         earth = self.solar_system.get_planet("Earth")
         self.assertIsInstance(earth, Planet)
         self.assertIsNotNone(earth)
@@ -36,10 +37,17 @@ class TestSolarSystem(unittest.TestCase):
         self.assertIsInstance(earth.moons, list)
         self.assertEqual(len(self.solar_system.list_planets()), 8)
 
-    def test_cli_app_uses_builtin_data_by_default(self) -> None:
+    def test_cli_app_uses_packaged_data_by_default(self) -> None:
         app = CLIApp()
         self.assertEqual(len(app.solar_system.list_planets()), 8)
         self.assertIsNotNone(app.solar_system.get_dwarf_planet("Pluto"))
+
+    def test_startup_data_error_is_reported(self) -> None:
+        output = io.StringIO()
+        with patch("solar_system.CLIApp", side_effect=DataValidationError("invalid data")):
+            with redirect_stdout(output):
+                main()
+        self.assertIn("Startup data error: invalid data", output.getvalue())
 
     def test_tell_me_everything_about_saturn(self) -> None:
         response = self.engine.answer("Tell me everything about Saturn?")

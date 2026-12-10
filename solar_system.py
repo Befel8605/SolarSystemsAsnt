@@ -1,4 +1,4 @@
-"""Console-based Solar System explorer with built-in Solar System data."""
+"""Console-based Solar System explorer using a JSON data file."""
 
 from __future__ import annotations
 
@@ -9,74 +9,9 @@ from pathlib import Path
 from typing import Dict, List, Optional, Type, TypeVar
 
 
-# Planet masses, average distances from the Sun and selected moon lists are
-# based on Wikipedia contributors (n.d.), 'Solar System':
-# https://en.wikipedia.org/wiki/Solar_System
 # Stack Overflow contributors (n.d.) informed the query matching and testing
 # patterns: https://stackoverflow.com/questions/1846833/matching-stored-keywords-phrases-in-text
 # https://stackoverflow.com/questions/60204007/unit-testing-assertions-in-command-line-applications-with-click
-
-_BUILTIN_BODY_DATA = {
-    "planets": [
-        {
-            "name": "Mercury",
-            "mass_1e24_kg": 0.330103,
-            "distance_million_km": 57.91,
-            "moons": [],
-        },
-        {
-            "name": "Venus",
-            "mass_1e24_kg": 4.86731,
-            "distance_million_km": 108.21,
-            "moons": [],
-        },
-        {
-            "name": "Earth",
-            "mass_1e24_kg": 5.97217,
-            "distance_million_km": 149.6,
-            "moons": ["Moon"],
-        },
-        {
-            "name": "Mars",
-            "mass_1e24_kg": 0.641691,
-            "distance_million_km": 227.94,
-            "moons": ["Phobos", "Deimos"],
-        },
-        {
-            "name": "Jupiter",
-            "mass_1e24_kg": 1898.125,
-            "distance_million_km": 778.57,
-            "moons": ["Io", "Europa", "Ganymede", "Callisto"],
-        },
-        {
-            "name": "Saturn",
-            "mass_1e24_kg": 568.317,
-            "distance_million_km": 1433.53,
-            "moons": ["Titan", "Enceladus", "Rhea", "Mimas"],
-        },
-        {
-            "name": "Uranus",
-            "mass_1e24_kg": 86.8099,
-            "distance_million_km": 2872.46,
-            "moons": ["Miranda", "Ariel", "Umbriel", "Titania", "Oberon"],
-        },
-        {
-            "name": "Neptune",
-            "mass_1e24_kg": 102.4092,
-            "distance_million_km": 4495.06,
-            "moons": ["Triton", "Proteus", "Nereid"],
-        },
-    ],
-    "dwarf_planets": [
-        {
-            "name": "Pluto",
-            "mass_1e24_kg": 0.01303,
-            "distance_million_km": 5906.44,
-            "moons": ["Charon", "Nix", "Hydra"],
-        },
-    ],
-}
-
 
 class SolarSystemError(Exception):
     """Base exception for Solar System explorer errors."""
@@ -232,12 +167,9 @@ class SolarSystem:
 
     @classmethod
     def default(cls) -> SolarSystem:
-        """Create the validated, built-in Solar System dataset."""
-        planets = cls._load_bodies(_BUILTIN_BODY_DATA["planets"], Planet, "planets")
-        dwarf_planets = cls._load_bodies(
-            _BUILTIN_BODY_DATA["dwarf_planets"], DwarfPlanet, "dwarf_planets"
-        )
-        return cls(planets=planets, dwarf_planets=dwarf_planets)
+        """Load the validated dataset shipped with the application."""
+        data_file = Path(__file__).resolve().parent / "data" / "planets.json"
+        return cls.from_json_file(data_file)
 
     @staticmethod
     def _normalize_name(name: str) -> str:
@@ -407,8 +339,11 @@ class CLIApp:
 
 
 def main() -> None:
-    """Start the console application with its built-in dataset."""
-    CLIApp().run()
+    """Start the console application with its default dataset."""
+    try:
+        CLIApp().run()
+    except DataValidationError as exc:
+        print(f"Startup data error: {exc}")
 
 
 if __name__ == "__main__":
