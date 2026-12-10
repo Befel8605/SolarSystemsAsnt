@@ -9,9 +9,11 @@ from pathlib import Path
 from typing import Dict, List, Optional, Type, TypeVar
 
 
-# Stack Overflow contributors (n.d.) informed the query matching and testing
-# patterns: https://stackoverflow.com/questions/1846833/matching-stored-keywords-phrases-in-text
-# https://stackoverflow.com/questions/60204007/unit-testing-assertions-in-command-line-applications-with-click
+# Bowden (2009) informed query keyword matching:
+# https://stackoverflow.com/questions/1846833/matching-stored-keywords-phrases-in-text
+# Planet data in data/planets.json is based on Wikipedia contributors (n.d.):
+# https://en.wikipedia.org/wiki/Solar_System
+
 
 class SolarSystemError(Exception):
     """Base exception for Solar System explorer errors."""

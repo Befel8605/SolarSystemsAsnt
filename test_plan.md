@@ -54,11 +54,9 @@ contributors (n.d.). The moon lists are representative rather than exhaustive.
 
 ## References
 
-Stack Overflow contributors (n.d.) 'Matching stored keywords/phrases in text', available at: https://stackoverflow.com/questions/1846833/matching-stored-keywords-phrases-in-text (accessed: 10 December 2026).
+Bowden, G. (2009) 'matching stored keywords/phrases in text'. Stack Overflow. Available at: https://stackoverflow.com/questions/1846833/matching-stored-keywords-phrases-in-text (Accessed: 10 December 2026).
 
-Stack Overflow contributors (n.d.) 'Unit testing assertions in command-line applications with Click', available at: https://stackoverflow.com/questions/60204007/unit-testing-assertions-in-command-line-applications-with-click (accessed: 10 December 2026).
-
-Wikipedia contributors (n.d.) 'Solar System', available at: https://en.wikipedia.org/wiki/Solar_System (accessed: 10 December 2026).
+Wikipedia contributors (n.d.) 'Solar System'. Wikipedia. Available at: https://en.wikipedia.org/wiki/Solar_System (Accessed: 10 December 2026).
 
 ## Blackboard submission packaging
 
