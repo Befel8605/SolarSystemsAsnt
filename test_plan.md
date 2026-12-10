@@ -2,7 +2,7 @@
 
 ## Objective
 
-Verify that the program creates the eight planets and Pluto from its embedded data, answers the specified question styles and validates invalid queries. Confirm that Pluto is not treated as one of the eight planets.
+Verify that the program creates the eight planets and Pluto from the built in data, answers the specified question styles and validates invalid queries. Confirm that Pluto is not treated as one of the eight planets.
 
 ## Scope
 
@@ -14,7 +14,7 @@ Excluded: a web interface, relational database, exhaustive moon catalogues, and 
 
 | ID | Component | Input or action | Expected result | Type |
 |---|---|---|---|---|
-| TC-01 | Built-in data | Create the default `SolarSystem` | Eight `Planet` objects and Pluto as a `DwarfPlanet`; name is `str`, mass and distance are `float`, moons are a list | Automated |
+| TC-01 | Built in data | Create the default `SolarSystem` | Eight `Planet` objects and Pluto as a `DwarfPlanet`; name is `str`, mass and distance are `float`, moons are a list | Automated |
 | TC-02 | CLI startup | Construct `CLIApp()` without a data path | The app has the eight planets and Pluto without reading an external data file | Automated |
 | TC-03 | Query engine | `Tell me everything about Saturn?` | Response includes mass, distance, listed moon count, and sample moons | Automated |
 | TC-04 | Query engine | `How massive is Neptune?` | Response includes Neptune's mass, `102.4092 x 10^24 kg` | Automated |
