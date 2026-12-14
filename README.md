@@ -18,11 +18,6 @@ The automated tests are stored in `tests/`. Run them from the project directory:
 python -m unittest discover -v
 ```
 
-The default data path is resolved relative to `solar_system.py`, so the
-application can be started from a different working directory as long as the
-`data/` folder is kept beside the script. `SolarSystem.from_json_file()` can
-also load and validate another JSON dataset.
-
 ## Data attribution
 
 Planet masses, average distances from the Sun and selected sample moons are
